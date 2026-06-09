@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prinsip Dasar Listrik</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --blue: #3b82f6;
+            --cyan: #38bdf8;
+            --yellow: #fbbf24;
+            --text: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-size: 20px;
+            line-height: 1.9;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            padding: 80px 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 54px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 40px;
+            margin-bottom: 35px;
+            border-radius: 25px;
+            border-left: 8px solid var(--blue);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+        }
+
+        .card h2 {
+            font-size: 34px;
+            color: #60a5fa;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 26px;
+            color: var(--cyan);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            margin-left: 35px;
+        }
+
+        .card li {
+            margin-bottom: 8px;
+        }
+
+        .formula {
+            background: #0b1220;
+            border: 2px solid #3b82f6;
+            padding: 18px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            border-radius: 18px;
+            margin: 20px 0;
+            color: var(--yellow);
+        }
+
+        canvas {
+            width: 100%;
+            height: 260px;
+            background: white;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th {
+            background: #2563eb;
+        }
+
+        table th,
+        table td {
+            padding: 14px;
+            border: 1px solid #475569;
+            text-align: left;
+        }
+
+        .note {
+            background: #172554;
+            padding: 18px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .highlight {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        .motor {
+            font-size: 120px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Prinsip Dasar Listrik</h1>
+        <p>Pelatihan Dasar Departemen ME</p>
+        <p>Pemateri: Ghozi Yusuf Matdoan</p>
+    </header>
+    <div class="container">
+        <div class="card">
+            <h2>Apa Itu Listrik?</h2>
+            <p> Listrik adalah aliran elektron melalui suatu penghantar yang digunakan untuk menghasilkan energi gerak,
+                panas, cahaya maupun sinyal kontrol. </p>
+            <p> Dalam dunia industri, listrik digunakan hampir pada seluruh peralatan produksi seperti motor listrik,
+                pompa, kompresor, conveyor, PLC, sensor, inverter, lampu dan berbagai mesin proses lainnya. </p>
+            <p> Tanpa listrik, sebagian besar proses produksi modern tidak dapat berjalan. </p>
+        </div>
+        <div class="card">
+            <h2>Jenis Listrik</h2>
+            <h3>DC (Direct Current)</h3>
+            <p> Arus DC mengalir dalam satu arah dan nilainya relatif stabil. </p>
+            <ul>
+                <li>Baterai</li>
+                <li>Aki</li>
+                <li>PLC 24 VDC</li>
+                <li>Sensor</li>
+                <li>Transmitter</li>
+            </ul> <canvas id="dcCanvas"></canvas>
+            <h3>AC (Alternating Current)</h3>
+            <p> Arus AC berubah arah secara periodik membentuk gelombang sinus. </p>
+            <ul>
+                <li>PLN</li>
+                <li>Motor Induksi</li>
+                <li>Pompa</li>
+                <li>Kompresor</li>
+                <li>Chiller</li>
+                <li>AHU</li>
+            </ul> <canvas id="acCanvas"></canvas>
+        </div>
+        <div class="card">
+            <h2>Mengapa Industri Menggunakan AC?</h2>
+            <ul>
+                <li>Mudah dinaikkan dan diturunkan menggunakan transformator.</li>
+                <li>Rugi-rugi distribusi lebih kecil.</li>
+                <li>Biaya instalasi lebih ekonomis.</li>
+                <li>Motor AC lebih sederhana dan andal.</li>
+                <li>Perawatan lebih mudah.</li>
+            </ul>
+            <div class="note"> Walaupun distribusi tenaga menggunakan AC, sistem kontrol seperti PLC, sensor,
+                transmitter dan panel kontrol umumnya menggunakan DC karena lebih stabil. </div>
+        </div>
+        <div class="card">
+            <h2>Tegangan (Voltage)</h2>
+            <p> Tegangan adalah gaya dorong yang menyebabkan arus listrik mengalir. </p>
+            <ul>
+                <li>Charger HP = 5 Volt</li>
+                <li>PLC = 24 Volt DC</li>
+                <li>Stop Kontak = 220 Volt AC</li>
+                <li>Motor Industri = 380 Volt AC</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h2>Arus (Current)</h2>
+            <p> Arus adalah jumlah muatan listrik yang mengalir dalam penghantar. </p>
+            <p> Semakin besar arus maka semakin besar ukuran kabel yang dibutuhkan. </p>
+            <p> Satuan arus adalah Ampere (A). </p>
+        </div>
+        <div class="card">
+            <h2>Hambatan (Resistance)</h2>
+            <p> Hambatan adalah tahanan terhadap aliran arus listrik. </p>
+            <p> Satuan hambatan adalah Ohm (Ω). </p>
+            <ul>
+                <li>Terminal longgar</li>
+                <li>Kabel korosi</li>
+                <li>Sambungan tidak rapat</li>
+            </ul>
+            <p> Kondisi tersebut dapat meningkatkan hambatan dan menyebabkan panas berlebih. </p>
+        </div>
+        <div class="card">
+            <h2>Hukum Ohm</h2>
+            <div class="formula">V = I × R</div>
+            <p>Keterangan:</p>
+            <ul>
+                <li>V = Tegangan (Volt)</li>
+                <li>I = Arus (Ampere)</li>
+                <li>R = Hambatan (Ohm)</li>
+            </ul>
+            <h3>Mencari Arus</h3>
+            <div class="formula">I = V ÷ R</div>
+            <p>Contoh: 220 Volt ÷ 44 Ohm = 5 Ampere</p>
+            <h3>Mencari Hambatan</h3>
+            <div class="formula">R = V ÷ I</div>
+            <p>Contoh: 220 Volt ÷ 5 Ampere = 44 Ohm</p>
+        </div>
+        <div class="card">
+            <h2>Frekuensi</h2>
+            <p> Frekuensi adalah jumlah siklus gelombang AC dalam satu detik. </p>
+            <p> Satuan frekuensi adalah Hertz (Hz). </p>
+            <p> Frekuensi listrik PLN di Indonesia adalah 50 Hz. </p>
+            <p> Pada motor listrik, perubahan frekuensi akan mempengaruhi kecepatan putaran motor. </p>
+            <div class="formula"> 20 Hz → Lambat <br><br> 35 Hz → Sedang <br><br> 50 Hz → Normal <br><br> 60 Hz → Cepat
+            </div>
+            <div class="motor" id="motor">⚙️</div>
+        </div>
+        <div class="card">
+            <h2>Daya Listrik</h2>
+            <div class="formula">P = V × I</div>
+            <p>Dimana:</p>
+            <ul>
+                <li>P = Daya (Watt)</li>
+                <li>V = Tegangan (Volt)</li>
+                <li>I = Arus (Ampere)</li>
+            </ul>
+            <p>Contoh: 220 Volt × 5 Ampere = 1100 Watt</p>
+        </div>
+        <div class="card">
+            <h2>VA, kVA dan kW</h2>
+            <table>
+                <tr>
+                    <th>Istilah</th>
+                    <th>Keterangan</th>
+                </tr>
+                <tr>
+                    <td>VA</td>
+                    <td>Volt Ampere</td>
+                </tr>
+                <tr>
+                    <td>kVA</td>
+                    <td>1000 VA</td>
+                </tr>
+                <tr>
+                    <td>kW</td>
+                    <td>1000 Watt</td>
+                </tr>
+            </table>
+            <h3>Hubungan kW dan kVA</h3>
+            <div class="formula">kVA = kW ÷ PF</div>
+            <p>PF = Power Factor atau Faktor Daya.</p>
+            <p>Motor listrik umumnya memiliki PF sekitar 0,8.</p>
+        </div>
+        <div class="card">
+            <h2>Membaca Nameplate Motor</h2>
+            <table>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Contoh</th>
+                </tr>
+                <tr>
+                    <td>Daya</td>
+                    <td>7.5 kW</td>
+                </tr>
+                <tr>
+                    <td>Tegangan</td>
+                    <td>380 V</td>
+                </tr>
+                <tr>
+                    <td>Arus</td>
+                    <td>14.5 A</td>
+                </tr>
+                <tr>
+                    <td>Frekuensi</td>
+                    <td>50 Hz</td>
+                </tr>
+                <tr>
+                    <td>Kecepatan</td>
+                    <td>1450 RPM</td>
+                </tr>
+                <tr>
+                    <td>Cos φ</td>
+                    <td>0.82</td>
+                </tr>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Studi Kasus Pemilihan Inverter</h2>
+            <p>Sebuah pompa proses menggunakan motor:</p>
+            <ul>
+                <li>10 HP</li>
+                <li>380 Volt</li>
+                <li>50 Hz</li>
+                <li>3 Fasa</li>
+            </ul>
+            <h3>Langkah 1 - Konversi HP ke kW</h3>
+            <div class="formula">1 HP = 0,746 kW</div>
+            <div class="formula">10 × 0,746 = 7,46 kW</div>
+            <h3>Langkah 2 - Menentukan Inverter</h3>
+            <p> Karena daya motor sebesar 7,46 kW maka rating inverter terdekat adalah: </p>
+            <div class="formula">7,5 kW</div>
+            <div class="note"> Jika motor bekerja berat, sering start-stop, atau lingkungan panas, disarankan memilih
+                inverter satu tingkat lebih besar yaitu 11 kW. </div>
+        </div>
+    </div>
+    <footer> Prinsip Dasar Listrik • Departemen ME </footer>
+    <script> const dcCanvas = document.getElementById("dcCanvas"); const dcCtx = dcCanvas.getContext("2d"); dcCanvas.width = 1000; dcCanvas.height = 260; let electronX = 0; function drawDC() { dcCtx.clearRect(0, 0, 1000, 260); dcCtx.beginPath(); dcCtx.moveTo(60, 130); dcCtx.lineTo(940, 130); dcCtx.lineWidth = 4; dcCtx.strokeStyle = "#2563eb"; dcCtx.stroke(); dcCtx.fillStyle = "#1e40af"; dcCtx.font = "24px Segoe UI"; dcCtx.fillText("+", 20, 138); dcCtx.fillText("−", 960, 138); for (let i = 0; i < 8; i++) { let x = (electronX + i * 120) % 1000; dcCtx.beginPath(); dcCtx.arc(x, 130, 10, 0, Math.PI * 2); dcCtx.fillStyle = "#2563eb"; dcCtx.fill(); } electronX += 2; requestAnimationFrame(drawDC); } drawDC(); const acCanvas = document.getElementById("acCanvas"); const acCtx = acCanvas.getContext("2d"); acCanvas.width = 1000; acCanvas.height = 260; let phase = 0; function drawAC() { acCtx.clearRect(0, 0, 1000, 260); acCtx.beginPath(); for (let x = 0; x < 1000; x++) { let y = 130 + 70 * Math.sin((x + phase) / 35); if (x === 0) acCtx.moveTo(x, y); else acCtx.lineTo(x, y); } acCtx.strokeStyle = "#ef4444"; acCtx.lineWidth = 4; acCtx.stroke(); acCtx.fillStyle = "#991b1b"; acCtx.font = "22px Segoe UI"; acCtx.fillText("+", 25, 40); acCtx.fillText("−", 25, 230); phase += 3; requestAnimationFrame(drawAC); } drawAC(); let angle = 0; function rotateMotor() { angle += 2; document.getElementById("motor").style.transform = "rotate(" + angle + "deg)"; requestAnimationFrame(rotateMotor); } rotateMotor(); </script>
+</body>
+
+</html>
